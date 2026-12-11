@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <defs>
+    <linearGradient id="resBg" x1="0" y1="0" x2="800" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f8f6ef"/>
+      <stop offset="1" stop-color="#eceee4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#resBg)"/>
+  <!-- Botanical monograph sheet -->
+  <rect x="110" y="64" width="580" height="432" rx="24" fill="#fffdf9" stroke="#26351f" stroke-opacity=".12" stroke-width="2"/>
+  <rect x="136" y="90" width="528" height="380" rx="16" stroke="#26351f" stroke-opacity=".08" stroke-dasharray="6 6"/>
+  <!-- Pressed botanical specimen (Hippophae rhamnoides) -->
+  <path d="M210 410C290 330 370 245 450 155" stroke="#6f5838" stroke-width="5" stroke-linecap="round"/>
+  <path d="M265 352C236 306 242 260 278 228C302 270 296 314 265 352Z" fill="#6f8c49"/>
+  <path d="M332 282C306 238 318 194 358 166C378 210 368 250 332 282Z" fill="#829e58"/>
+  <path d="M385 224C418 190 462 178 504 188C480 226 434 240 385 224Z" fill="#6d8947"/>
+  <circle cx="315" cy="306" r="13" fill="#e87722"/>
+  <circle cx="338" cy="294" r="14" fill="#f39a45"/>
+  <circle cx="326" cy="326" r="12" fill="#d5681c"/>
+  <circle cx="372" cy="246" r="12" fill="#f39a45"/>
+  <!-- Glass dish with dark sea buckthorn seeds -->
+  <circle cx="545" cy="338" r="68" fill="#eff0e7" stroke="#b9c2b2" stroke-width="3"/>
+  <circle cx="545" cy="338" r="56" fill="#fffdf8" stroke="#d9dfd2"/>
+  <ellipse cx="530" cy="324" rx="7" ry="12" transform="rotate(24 530 324)" fill="#3b281c"/>
+  <ellipse cx="556" cy="316" rx="7" ry="12" transform="rotate(-15 556 316)" fill="#4a3324"/>
+  <ellipse cx="542" cy="346" rx="7" ry="12" transform="rotate(60 542 346)" fill="#3b281c"/>
+  <ellipse cx="568" cy="348" rx="7" ry="12" transform="rotate(-40 568 348)" fill="#4a3324"/>
+  <ellipse cx="520" cy="354" rx="7" ry="12" transform="rotate(10 520 354)" fill="#3b281c"/>
+  <!-- Botanical magnifying loupe -->
+  <circle cx="535" cy="200" r="52" fill="#ffffff" fill-opacity=".55" stroke="#c3873a" stroke-width="6"/>
+  <path d="M572 238L624 290" stroke="#8b5d2b" stroke-width="11" stroke-linecap="round"/>
+  <!-- Clean specimen annotation lines (abstract, no fake text) -->
+  <path d="M170 130H290M170 148H250M170 434H340" stroke="#26351f" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
+</svg>

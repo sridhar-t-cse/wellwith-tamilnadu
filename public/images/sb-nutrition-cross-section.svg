@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <defs>
+    <linearGradient id="nutBg" x1="0" y1="0" x2="800" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f7f4eb"/>
+      <stop offset="1" stop-color="#e9ebdf"/>
+    </linearGradient>
+    <radialGradient id="wholeBerry" cx="0" cy="0" r="1" gradientTransform="translate(225 250) rotate(50) scale(110)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffd588"/>
+      <stop offset=".4" stop-color="#f39a45"/>
+      <stop offset="1" stop-color="#c44e16"/>
+    </radialGradient>
+    <radialGradient id="pulpRing" cx="0" cy="0" r="1" gradientTransform="translate(520 285) scale(125)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffba5a"/>
+      <stop offset=".72" stop-color="#f2892b"/>
+      <stop offset="1" stop-color="#c44d15"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#nutBg)"/>
+  <!-- Soft organic ground shadow -->
+  <ellipse cx="245" cy="390" rx="135" ry="26" fill="#26351f" fill-opacity=".1"/>
+  <ellipse cx="520" cy="422" rx="145" ry="28" fill="#26351f" fill-opacity=".11"/>
+  <!-- Fresh twig & leaves behind -->
+  <path d="M120 350C240 280 390 210 640 130" stroke="#6f5838" stroke-width="7" stroke-linecap="round"/>
+  <path d="M350 225C315 160 322 105 362 72C396 112 390 175 350 225Z" fill="#6e8b48"/>
+  <path d="M352 220L360 80" stroke="#c8d6a8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M495 174C520 118 575 94 630 100C598 148 548 175 495 174Z" fill="#819d57"/>
+  <!-- Whole sea buckthorn berries -->
+  <ellipse cx="245" cy="275" rx="92" ry="104" fill="url(#wholeBerry)"/>
+  <ellipse cx="215" cy="235" rx="22" ry="30" transform="rotate(-18 215 235)" fill="#ffe5b5" fill-opacity=".55"/>
+  <circle cx="270" cy="295" r="3" fill="#9f3f12" fill-opacity=".35"/>
+  <circle cx="235" cy="315" r="2.5" fill="#9f3f12" fill-opacity=".35"/>
+  <circle cx="290" cy="255" r="2.5" fill="#9f3f12" fill-opacity=".35"/>
+  <!-- Cross-section halved berry showing skin, orange pulp, and seed -->
+  <ellipse cx="520" cy="285" rx="116" ry="128" fill="#d35f1a"/>
+  <ellipse cx="520" cy="285" rx="105" ry="116" fill="url(#pulpRing)"/>
+  <ellipse cx="520" cy="285" rx="76" ry="86" fill="#ffcf77" fill-opacity=".65"/>
+  <!-- Dark glossy oval seed in center -->
+  <ellipse cx="520" cy="288" rx="26" ry="44" fill="#3a281d"/>
+  <ellipse cx="513" cy="276" rx="6" ry="18" fill="#705440" fill-opacity=".65"/>
+  <!-- Small secondary berry -->
+  <ellipse cx="148" cy="336" rx="44" ry="49" fill="#e87722"/>
+  <circle cx="136" cy="320" r="10" fill="#ffd998" fill-opacity=".55"/>
+</svg>

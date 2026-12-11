@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter), sans-serif;
+}
+
+.font-heading {
+  font-family: var(--font-poppins), sans-serif;
+}
+
+::selection {
+  background: #e87722;
+  color: white;
+}
+
+.form-field {
+  width: 100%;
+  border: 1px solid rgb(38 53 31 / 14%);
+  border-radius: 0.9rem;
+  background: #fffdf8;
+  padding: 0.85rem 1rem;
+  color: #26351f;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.form-field:focus {
+  border-color: #e87722;
+  box-shadow: 0 0 0 3px rgb(232 119 34 / 12%);
+}
+
+.home-branch-sway {
+  animation: home-branch-sway 22s ease-in-out infinite alternate;
+  transform-origin: 82% 45%;
+  will-change: transform;
+}
+
+.home-berry-float-slow {
+  animation: home-float-a 11s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.home-berry-float-alt {
+  animation: home-float-b 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.home-leaf-drift {
+  animation: home-leaf-drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.home-particle {
+  animation: home-particle-rise 13s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes home-branch-sway {
+  from {
+    transform: translate3d(-0.3%, var(--home-parallax-y, 0px), 0) scale(1.03) rotate(-0.35deg);
+  }
+  to {
+    transform: translate3d(0.3%, var(--home-parallax-y, 0px), 0) scale(1.06) rotate(0.45deg);
+  }
+}
+
+@keyframes home-float-a {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(10px, -16px, 0) rotate(6deg);
+  }
+}
+
+@keyframes home-float-b {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(-12px, 14px, 0) rotate(-7deg);
+  }
+}
+
+@keyframes home-leaf-drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  to {
+    transform: translate3d(14px, 12px, 0) rotate(5deg);
+  }
+}
+
+@keyframes home-particle-rise {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(8px, -22px, 0) scale(1.15);
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .home-branch-sway,
+  .home-berry-float-slow,
+  .home-berry-float-alt,
+  .home-leaf-drift,
+  .home-particle {
+    transform: none !important;
+    animation: none !important;
+    will-change: auto;
+  }
+}
+
+.figma-custom-code-fragment {
+  display: contents;
+}
+
+.figma-bypass-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2147483647;
+  transform: translateY(-150%);
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  padding: 8px 12px;
+  font: 600 14px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+
+.figma-bypass-link:focus {
+  transform: translateY(0);
+}

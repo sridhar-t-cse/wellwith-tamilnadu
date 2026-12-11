@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="conBg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172619"/>
+      <stop offset=".5" stop-color="#223520"/>
+      <stop offset="1" stop-color="#324628"/>
+    </linearGradient>
+    <radialGradient id="conGlow" cx="0" cy="0" r="1" gradientTransform="translate(1260 440) rotate(135) scale(520 420)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#efaa5c" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#efaa5c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#conBg)"/>
+  <rect width="1600" height="900" fill="url(#conGlow)"/>
+  <!-- Welcoming stationery envelope & botanical sprig -->
+  <g opacity=".78">
+    <rect x="980" y="290" width="440" height="290" rx="28" fill="#fffdf8" fill-opacity=".08" stroke="#fffdf8" stroke-opacity=".2"/>
+    <path d="M988 308L1200 456L1412 308" stroke="#efaa5c" stroke-opacity=".4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Sea buckthorn sprig resting beside message -->
+    <path d="M1320 670C1360 580 1410 490 1475 395" stroke="#859d5b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M1365 572C1335 548 1332 512 1356 488C1380 512 1384 548 1365 572Z" fill="#7d9954" fill-opacity=".72"/>
+    <path d="M1412 492C1432 464 1466 456 1495 466C1476 494 1442 504 1412 492Z" fill="#9db372" fill-opacity=".72"/>
+    <circle cx="1392" cy="532" r="11" fill="#f39a45" fill-opacity=".85"/>
+    <circle cx="1414" cy="518" r="12" fill="#e87722" fill-opacity=".85"/>
+    <circle cx="1406" cy="552" r="10" fill="#f7b35c" fill-opacity=".8"/>
+  </g>
+</svg>

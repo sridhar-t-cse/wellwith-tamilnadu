@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172416"/>
+      <stop offset=".52" stop-color="#22321f"/>
+      <stop offset="1" stop-color="#2f3f26"/>
+    </linearGradient>
+    <radialGradient id="pwarm" cx="0" cy="0" r="1" gradientTransform="translate(1240 420) rotate(130) scale(520 420)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e87722" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#e87722" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amberGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f39a45" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#8c4314" stop-opacity=".68"/>
+    </linearGradient>
+    <linearGradient id="oliveGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#9db372" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#354a2b" stop-opacity=".65"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#pbg)"/>
+  <rect width="1600" height="900" fill="url(#pwarm)"/>
+  <!-- Subtle architectural apothecary shelf lines -->
+  <path d="M880 650H1540" stroke="#fff7e8" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M960 390H1540" stroke="#fff7e8" stroke-opacity=".1" stroke-width="1.5"/>
+  <!-- Minimal amber dropper & apothecary silhouettes on right -->
+  <g opacity=".82">
+    <rect x="1060" y="450" width="94" height="200" rx="22" fill="url(#amberGlass)" stroke="#efaa5c" stroke-opacity=".3"/>
+    <rect x="1086" y="418" width="42" height="32" rx="6" fill="#26351f" stroke="#efaa5c" stroke-opacity=".25"/>
+    <rect x="1098" y="392" width="18" height="26" rx="9" fill="#172416"/>
+    <rect x="1190" y="490" width="112" height="160" rx="26" fill="url(#oliveGlass)" stroke="#c7d0c1" stroke-opacity=".24"/>
+    <rect x="1212" y="466" width="68" height="24" rx="6" fill="#3a4c30"/>
+    <rect x="1334" y="420" width="84" height="230" rx="20" fill="url(#amberGlass)" stroke="#efaa5c" stroke-opacity=".25"/>
+    <rect x="1356" y="394" width="40" height="26" rx="6" fill="#26351f"/>
+  </g>
+  <!-- Botanical sprigs behind bottles -->
+  <path d="M980 648C1050 540 1160 410 1320 260" stroke="#6f874f" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1140 430C1110 385 1120 340 1152 315C1170 355 1165 398 1140 430Z" fill="#7d9954" fill-opacity=".45"/>
+  <path d="M1230 350C1255 310 1295 292 1338 296C1315 335 1275 352 1230 350Z" fill="#90ab65" fill-opacity=".4"/>
+  <circle cx="1182" cy="396" r="11" fill="#f39a45" fill-opacity=".65"/>
+  <circle cx="1208" cy="378" r="13" fill="#e87722" fill-opacity=".7"/>
+  <circle cx="1226" cy="402" r="10" fill="#f7b35c" fill-opacity=".6"/>
+</svg>

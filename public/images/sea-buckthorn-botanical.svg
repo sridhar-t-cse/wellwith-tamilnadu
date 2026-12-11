@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="backdrop" x1="147" y1="97" x2="1468" y2="1001" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17271B"/>
+      <stop offset=".55" stop-color="#263821"/>
+      <stop offset="1" stop-color="#3B4B2D"/>
+    </linearGradient>
+    <radialGradient id="sunlight" cx="0" cy="0" r="1" gradientTransform="matrix(462 354 -356 465 1274 287)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9A44F" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#E9A44F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="-9" y1="-21" x2="25" y2="23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A2AD69"/>
+      <stop offset=".45" stop-color="#73884D"/>
+      <stop offset="1" stop-color="#3F5C39"/>
+    </linearGradient>
+    <linearGradient id="leafLight" x1="-12" y1="-17" x2="23" y2="19" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C2BD79"/>
+      <stop offset=".5" stop-color="#8FA061"/>
+      <stop offset="1" stop-color="#597648"/>
+    </linearGradient>
+    <radialGradient id="berry" cx="0" cy="0" r="1" gradientTransform="matrix(28 36 -39 31 16 11)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD589"/>
+      <stop offset=".24" stop-color="#F8A83F"/>
+      <stop offset=".72" stop-color="#E87522"/>
+      <stop offset="1" stop-color="#A94315"/>
+    </radialGradient>
+    <radialGradient id="berryDeep" cx="0" cy="0" r="1" gradientTransform="matrix(21 29 -32 23 12 8)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD187"/>
+      <stop offset=".28" stop-color="#F28C32"/>
+      <stop offset=".78" stop-color="#CF5B1D"/>
+      <stop offset="1" stop-color="#883815"/>
+    </radialGradient>
+    <linearGradient id="branch" x1="864" y1="909" x2="1449" y2="181" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#52663B"/>
+      <stop offset=".5" stop-color="#809051"/>
+      <stop offset="1" stop-color="#667C46"/>
+    </linearGradient>
+    <filter id="softShadow" x="861" y="214" width="789" height="796" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <pattern id="grain" width="58" height="58" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="11" r="1" fill="#FFF7D6" fill-opacity=".08"/>
+      <circle cx="42" cy="35" r="1.2" fill="#FFF7D6" fill-opacity=".055"/>
+      <circle cx="25" cy="53" r=".8" fill="#FFF7D6" fill-opacity=".06"/>
+    </pattern>
+    <g id="leafShape">
+      <path d="M0 0C11-18 25-26 43-27 39-9 27 4 0 0Z" fill="url(#leaf)"/>
+      <path d="M2-1c13-8 23-16 37-24" stroke="#D7D39A" stroke-opacity=".46" stroke-width="1.2"/>
+      <path d="m18-11 1 8m8-14 3 6" stroke="#D7D39A" stroke-opacity=".25" stroke-width=".8"/>
+    </g>
+    <g id="leafLightShape">
+      <path d="M0 0C-8-18-6-33 4-49 17-34 20-17 0 0Z" fill="url(#leafLight)"/>
+      <path d="M0-2 4-45m-3 17 8-7m-9 18-8-8" stroke="#E3DDA9" stroke-opacity=".45" stroke-width="1.1"/>
+    </g>
+  </defs>
+  <path fill="url(#backdrop)" d="M0 0h1600v1000H0z"/>
+  <path fill="url(#sunlight)" d="M0 0h1600v1000H0z"/>
+  <path fill="url(#grain)" d="M0 0h1600v1000H0z"/>
+  <ellipse cx="1285" cy="724" rx="340" ry="260" fill="#111E15" fill-opacity=".22" filter="url(#softShadow)"/>
+
+  <g opacity=".18" stroke="#BCC18A" stroke-width="1">
+    <path d="M1037 30c218 104 382 284 449 500"/>
+    <path d="M1161 0c173 119 284 265 352 442"/>
+    <path d="M950 187c187 7 367 79 516 209"/>
+  </g>
+
+  <g stroke="url(#branch)" stroke-linecap="round">
+    <path d="M900 1032c100-143 208-267 329-394 139-146 242-300 307-494" stroke-width="18"/>
+    <path d="M1116 762c-34-174-43-336-21-492" stroke-width="9"/>
+    <path d="M1234 632c103-82 205-143 322-186" stroke-width="9"/>
+    <path d="M1056 862c-144-82-272-175-393-291" stroke-width="10"/>
+    <path d="M1334 485c-19-132-17-251 12-371" stroke-width="8"/>
+    <path d="M1460 279c-78-63-143-129-195-210" stroke-width="7"/>
+    <path d="M987 951c-24-147-79-279-172-403" stroke-width="8"/>
+    <path d="M1184 698c-12 104-31 209-57 311" stroke-width="7"/>
+  </g>
+
+  <g opacity=".98">
+    <use href="#leafShape" transform="translate(1134 622) rotate(-146) scale(2.2)"/>
+    <use href="#leafShape" transform="translate(1127 603) rotate(-38) scale(2.1)"/>
+    <use href="#leafLightShape" transform="translate(1165 569) rotate(27) scale(1.7)"/>
+    <use href="#leafShape" transform="translate(1078 456) rotate(-151) scale(2)"/>
+    <use href="#leafLightShape" transform="translate(1095 429) rotate(-32) scale(1.7)"/>
+    <use href="#leafShape" transform="translate(1101 391) rotate(24) scale(2)"/>
+    <use href="#leafShape" transform="translate(1041 846) rotate(-150) scale(2.4)"/>
+    <use href="#leafLightShape" transform="translate(1004 836) rotate(-83) scale(1.8)"/>
+    <use href="#leafShape" transform="translate(1018 814) rotate(-31) scale(2.3)"/>
+    <use href="#leafShape" transform="translate(1277 578) rotate(-80) scale(2)"/>
+    <use href="#leafLightShape" transform="translate(1291 553) rotate(19) scale(1.6)"/>
+    <use href="#leafShape" transform="translate(1370 445) rotate(-37) scale(2.2)"/>
+    <use href="#leafShape" transform="translate(1399 435) rotate(22) scale(2.1)"/>
+    <use href="#leafLightShape" transform="translate(1419 394) rotate(45) scale(1.8)"/>
+    <use href="#leafShape" transform="translate(1450 287) rotate(-144) scale(2)"/>
+    <use href="#leafShape" transform="translate(1459 269) rotate(-28) scale(2)"/>
+    <use href="#leafLightShape" transform="translate(1479 230) rotate(31) scale(1.8)"/>
+    <use href="#leafShape" transform="translate(1296 827) rotate(-141) scale(2.2)"/>
+    <use href="#leafShape" transform="translate(1309 806) rotate(-24) scale(2.4)"/>
+    <use href="#leafLightShape" transform="translate(1318 781) rotate(33) scale(1.8)"/>
+    <use href="#leafShape" transform="translate(855 735) rotate(-156) scale(2.1)"/>
+    <use href="#leafShape" transform="translate(832 712) rotate(-45) scale(2.1)"/>
+    <use href="#leafLightShape" transform="translate(809 678) rotate(-92) scale(1.6)"/>
+  </g>
+
+  <g stroke="#7D5A2D" stroke-linecap="round" stroke-width="5">
+    <path d="M1088 493c18 42 39 83 63 123"/>
+    <path d="M1218 375c-8 37-16 74-23 111"/>
+    <path d="M1353 449c12 33 29 62 52 88"/>
+    <path d="M1398 592c-39 34-77 72-112 114"/>
+    <path d="M999 775c35 28 67 58 98 92"/>
+    <path d="M1454 223c21 30 43 57 67 81"/>
+  </g>
+
+  <g stroke="#A64A1C" stroke-width="2">
+    <circle cx="1104" cy="520" r="31" fill="url(#berry)"/>
+    <circle cx="1140" cy="548" r="35" fill="url(#berryDeep)"/>
+    <circle cx="1088" cy="565" r="34" fill="url(#berryDeep)"/>
+    <circle cx="1176" cy="583" r="30" fill="url(#berry)"/>
+    <circle cx="1123" cy="602" r="34" fill="url(#berry)"/>
+    <circle cx="1061" cy="535" r="27" fill="url(#berry)"/>
+    <circle cx="1195" cy="405" r="32" fill="url(#berryDeep)"/>
+    <circle cx="1229" cy="432" r="35" fill="url(#berry)"/>
+    <circle cx="1184" cy="451" r="33" fill="url(#berry)"/>
+    <circle cx="1256" cy="467" r="29" fill="url(#berryDeep)"/>
+    <circle cx="1220" cy="486" r="33" fill="url(#berry)"/>
+    <circle cx="1357" cy="475" r="32" fill="url(#berry)"/>
+    <circle cx="1394" cy="499" r="34" fill="url(#berryDeep)"/>
+    <circle cx="1344" cy="516" r="35" fill="url(#berryDeep)"/>
+    <circle cx="1427" cy="533" r="29" fill="url(#berry)"/>
+    <circle cx="1381" cy="554" r="35" fill="url(#berry)"/>
+    <circle cx="1319" cy="660" r="30" fill="url(#berryDeep)"/>
+    <circle cx="1354" cy="685" r="35" fill="url(#berry)"/>
+    <circle cx="1303" cy="705" r="35" fill="url(#berry)"/>
+    <circle cx="1388" cy="721" r="30" fill="url(#berryDeep)"/>
+    <circle cx="1345" cy="743" r="35" fill="url(#berry)"/>
+    <circle cx="1020" cy="811" r="29" fill="url(#berry)"/>
+    <circle cx="1053" cy="836" r="34" fill="url(#berryDeep)"/>
+    <circle cx="1004" cy="855" r="33" fill="url(#berry)"/>
+    <circle cx="1085" cy="871" r="28" fill="url(#berryDeep)"/>
+    <circle cx="1041" cy="893" r="34" fill="url(#berry)"/>
+    <circle cx="1478" cy="249" r="28" fill="url(#berryDeep)"/>
+    <circle cx="1511" cy="270" r="32" fill="url(#berry)"/>
+    <circle cx="1466" cy="289" r="31" fill="url(#berry)"/>
+    <circle cx="1544" cy="306" r="26" fill="url(#berryDeep)"/>
+    <circle cx="1500" cy="326" r="31" fill="url(#berry)"/>
+  </g>
+
+  <g fill="#FFF0C1" fill-opacity=".7">
+    <ellipse cx="1095" cy="511" rx="8" ry="4" transform="rotate(-46 1095 511)"/>
+    <ellipse cx="1188" cy="396" rx="8" ry="4" transform="rotate(-46 1188 396)"/>
+    <ellipse cx="1349" cy="467" rx="8" ry="4" transform="rotate(-46 1349 467)"/>
+    <ellipse cx="1311" cy="653" rx="7" ry="4" transform="rotate(-46 1311 653)"/>
+    <ellipse cx="1013" cy="804" rx="7" ry="4" transform="rotate(-46 1013 804)"/>
+    <ellipse cx="1471" cy="243" rx="7" ry="4" transform="rotate(-46 1471 243)"/>
+  </g>
+
+  <g fill="#F9D89D" fill-opacity=".6">
+    <circle cx="921" cy="267" r="2"/><circle cx="956" cy="231" r="1.5"/>
+    <circle cx="1510" cy="113" r="2"/><circle cx="1439" cy="158" r="1.4"/>
+    <circle cx="1508" cy="848" r="1.8"/><circle cx="1160" cy="187" r="1.5"/>
+  </g>
+</svg>
