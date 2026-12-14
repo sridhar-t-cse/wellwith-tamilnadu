@@ -31,7 +31,7 @@ export default async function ContactPage({
         title="Get in touch with Wellwith Tamil Nadu."
         description="Questions, feedback, product enquiries, business partnerships or health awareness collaborations—send us a message below."
         imageSrc={business.pageBackgrounds.contact}
-        imageAlt="Welcoming botanical contact page backdrop"
+        imageAlt="Sea buckthorn branch with orange berries and silvery-green leaves"
       />
       <section className="mx-auto max-w-[1080px] px-5 py-14 lg:px-10 lg:py-20">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-6 rounded-[2rem] border border-[#26351f]/10 bg-[#eff0e7] p-6 md:p-8">

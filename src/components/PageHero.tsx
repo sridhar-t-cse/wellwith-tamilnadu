@@ -2,6 +2,29 @@ import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
+const defaultImageCredits: Record<string, { label: string; href: string }> = {
+  '/images/bg-about-sea-buckthorn.jpg': {
+    label: 'Photo by Meneerke bloem · CC BY-SA 3.0',
+    href: 'https://commons.wikimedia.org/wiki/File:Hippophae_rhamnoides02.jpg',
+  },
+  '/images/bg-sea-buckthorn.jpg': {
+    label: 'Photo by Flocci Nivis · CC BY 4.0',
+    href: 'https://commons.wikimedia.org/wiki/File:20250412_Hippophae_rhamnoides_02.jpg',
+  },
+  '/images/bg-contact-sea-buckthorn.jpg': {
+    label: 'Photo by MurielBendel · CC BY-SA 4.0',
+    href: 'https://commons.wikimedia.org/wiki/File:Hippopha%C3%AB_rhamnoides_fruits1.jpg',
+  },
+  '/images/bg-b2b-business.jpg': {
+    label: 'Photo via Unsplash',
+    href: 'https://unsplash.com/license',
+  },
+  '/images/bg-student-collaboration.jpg': {
+    label: 'Photo via Unsplash',
+    href: 'https://unsplash.com/license',
+  },
+}
+
 export function PageHero({
   eyebrow,
   title,
@@ -10,6 +33,7 @@ export function PageHero({
   actions,
   imageSrc,
   imageAlt = 'Wellwith Tamil Nadu botanical backdrop',
+  imageCredit,
 }: {
   eyebrow: string
   title: string
@@ -18,7 +42,10 @@ export function PageHero({
   actions?: ReactNode
   imageSrc: string
   imageAlt?: string
+  imageCredit?: { label: string; href: string }
 }) {
+  const credit = imageCredit ?? defaultImageCredits[imageSrc]
+
   return (
     <section className="relative isolate overflow-hidden bg-[#1b2919] px-5 py-20 text-white lg:px-10 lg:py-24">
       <Image
@@ -50,6 +77,16 @@ export function PageHero({
         )}
         {actions && <div className="mt-8 flex flex-wrap items-center gap-3">{actions}</div>}
       </div>
+      {credit && (
+        <a
+          href={credit.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute bottom-3 right-4 rounded-full bg-[#152216]/70 px-2.5 py-1 text-[10px] text-white/85 backdrop-blur-sm transition hover:bg-[#152216]/90"
+        >
+          {credit.label}
+        </a>
+      )}
     </section>
   )
 }

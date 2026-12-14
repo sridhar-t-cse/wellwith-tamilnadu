@@ -17,7 +17,7 @@ export default async function AboutPage() {
         title="Wellwith awareness, local support, independent."
         description="Learn about Wellwith’s sea buckthorn and wellness focus and how an independent distributor in Tamil Nadu supports customer enquiries."
         imageSrc={business.pageBackgrounds.about}
-        imageAlt="Natural wellness consultation visual with sea buckthorn oil and olive leaves"
+        imageAlt="Sea buckthorn shrubs with narrow silvery-green leaves"
       />
 
       <section className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">

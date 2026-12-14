@@ -35,12 +35,12 @@ export type BusinessConfig = {
 
 const defaultBackgrounds = {
   home: '/images/sea-buckthorn-hero.jpg',
-  about: '/images/sea-buckthorn-oil-pulp.jpg',
+  about: '/images/bg-about-sea-buckthorn.jpg',
   products: '/images/bg-products-botanical.svg',
-  seaBuckthorn: '/images/sea-buckthorn-shrub.jpg',
-  b2b: '/images/bg-b2b-partnership.svg',
-  studentOpportunity: '/images/bg-student-learning.svg',
-  contact: '/images/bg-contact-welcome.svg',
+  seaBuckthorn: '/images/bg-sea-buckthorn.jpg',
+  b2b: '/images/bg-b2b-business.jpg',
+  studentOpportunity: '/images/bg-student-collaboration.jpg',
+  contact: '/images/bg-contact-sea-buckthorn.jpg',
 } as const
 
 const defaultDisclosure =
@@ -55,9 +55,23 @@ const defaults: BusinessConfig = {
   pageBackgrounds: { ...defaultBackgrounds },
 }
 
+const legacyIllustrationBackgrounds = new Set([
+  '/images/bg-b2b-partnership.svg',
+  '/images/bg-student-learning.svg',
+  '/images/bg-contact-welcome.svg',
+])
+
 function getMediaUrl(value: number | string | Media | null | undefined): MediaAsset | undefined {
   if (typeof value !== 'object' || value === null || !value.url) return undefined
   return { url: value.url, alt: value.alt || 'Wellwith Tamil Nadu' }
+}
+
+function getPageBackground(
+  value: number | string | Media | null | undefined,
+  fallback: string,
+): string {
+  const url = getMediaUrl(value)?.url
+  return url && !legacyIllustrationBackgrounds.has(url) ? url : fallback
 }
 
 const getCmsBusinessConfig = unstable_cache(
@@ -90,14 +104,16 @@ const getCmsBusinessConfig = unstable_cache(
         cataloguePdfUrl:
           cataloguePdf?.mimeType === 'application/pdf' ? cataloguePdf.url || undefined : undefined,
         pageBackgrounds: {
-          home: getMediaUrl(bg?.home)?.url || defaultBackgrounds.home,
-          about: getMediaUrl(bg?.about)?.url || defaultBackgrounds.about,
-          products: getMediaUrl(bg?.products)?.url || defaultBackgrounds.products,
-          seaBuckthorn: getMediaUrl(bg?.seaBuckthorn)?.url || defaultBackgrounds.seaBuckthorn,
-          b2b: getMediaUrl(bg?.b2b)?.url || defaultBackgrounds.b2b,
-          studentOpportunity:
-            getMediaUrl(bg?.studentOpportunity)?.url || defaultBackgrounds.studentOpportunity,
-          contact: getMediaUrl(bg?.contact)?.url || defaultBackgrounds.contact,
+          home: getPageBackground(bg?.home, defaultBackgrounds.home),
+          about: getPageBackground(bg?.about, defaultBackgrounds.about),
+          products: getPageBackground(bg?.products, defaultBackgrounds.products),
+          seaBuckthorn: getPageBackground(bg?.seaBuckthorn, defaultBackgrounds.seaBuckthorn),
+          b2b: getPageBackground(bg?.b2b, defaultBackgrounds.b2b),
+          studentOpportunity: getPageBackground(
+            bg?.studentOpportunity,
+            defaultBackgrounds.studentOpportunity,
+          ),
+          contact: getPageBackground(bg?.contact, defaultBackgrounds.contact),
         },
       }
     } catch {

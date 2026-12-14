@@ -22,7 +22,7 @@ export default async function BusinessPage() {
         description="For retail stores, wellness centres, gyms and institutional buyers exploring the Wellwith product portfolio."
         cta={{ label: 'Start a B2B enquiry', href: '#enquiry' }}
         imageSrc={business.pageBackgrounds.b2b}
-        imageAlt="Retail and distribution partnership botanical backdrop"
+        imageAlt="A business team collaborating around a laptop"
       />
       <section className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
         <div className="grid gap-5 md:grid-cols-4">

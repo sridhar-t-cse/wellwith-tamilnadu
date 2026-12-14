@@ -5,8 +5,8 @@ import { getBusinessConfig } from '@/lib/business-config'
 const links = [
   ['Home', '/'],
   ['About', '/about'],
-  ['Products', '/products'],
   ['Sea Buckthorn', '/sea-buckthorn'],
+  ['Products', '/products'],
   ['B2B', '/b2b'],
   ['Student Opportunity', '/student-opportunity'],
   ['Contact', '/contact'],

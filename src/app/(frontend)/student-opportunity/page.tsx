@@ -19,7 +19,7 @@ export default async function StudentOpportunityPage() {
         description="A practical learning path for students interested in product awareness, communication, digital outreach and business fundamentals."
         cta={{ label: 'Express your interest', href: '#interest' }}
         imageSrc={business.pageBackgrounds.studentOpportunity}
-        imageAlt="Education and student entrepreneurship workspace backdrop"
+        imageAlt="College students collaborating around a laptop in a library"
       />
       <section className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
