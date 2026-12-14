@@ -35,7 +35,7 @@ export type BusinessConfig = {
 
 const defaultBackgrounds = {
   home: '/images/sea-buckthorn-hero.jpg',
-  about: '/images/bg-about-sea-buckthorn.jpg',
+  about: '/images/bg-contact-sea-buckthorn.jpg',
   products: '/images/bg-products-botanical.jpg',
   seaBuckthorn: '/images/sea-buckthorn-shrub.jpg',
   b2b: '/images/bg-b2b-retail.jpg',

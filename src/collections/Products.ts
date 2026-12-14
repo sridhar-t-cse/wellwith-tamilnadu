@@ -1,7 +1,6 @@
 import type { Access, CollectionConfig } from 'payload'
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { isAdmin } from '@/access/isAdmin'
-import { isSafeExternalHttpsUrl } from '@/lib/external-url'
 
 const publishedOrAdmin: Access = ({ req }) => {
   if (req.user?.collection === 'admins') return true
@@ -99,19 +98,6 @@ export const Products: CollectionConfig = {
       admin: {
         description:
           'Only enable this after verifying the price against current company-authorized information.',
-      },
-    },
-    {
-      name: 'officialProductUrl',
-      label: 'Official Product Details URL',
-      type: 'text',
-      validate: (value: unknown) =>
-        !value ||
-        isSafeExternalHttpsUrl(value) ||
-        'Enter a public external HTTPS URL without embedded credentials.',
-      admin: {
-        description:
-          'Enter this product’s actual Wellwith product page. Leave blank until its official URL is confirmed.',
       },
     },
     { name: 'featured', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar' } },

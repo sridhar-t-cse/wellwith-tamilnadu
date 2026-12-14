@@ -74,7 +74,7 @@ export function PageHero({
           href={credit.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="absolute bottom-3 right-4 rounded-full bg-[#152216]/70 px-2.5 py-1 text-[10px] text-white/85 backdrop-blur-sm transition hover:bg-[#152216]/90"
+          className="sr-only focus:not-sr-only focus:absolute focus:bottom-3 focus:right-4 focus:rounded-full focus:bg-[#152216]/90 focus:px-2.5 focus:py-1 focus:text-[10px] focus:text-white/85 focus:backdrop-blur-sm"
         >
           {credit.label}
         </a>

@@ -3,7 +3,6 @@
 import { useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { isSafeExternalHttpsUrl } from '@/lib/external-url'
 
 export type ProductCardData = {
   id: string
@@ -16,7 +15,6 @@ export type ProductCardData = {
   benefits?: string | null
   price?: string | null
   priceVerified?: boolean | null
-  officialProductUrl?: string | null
   packSize?: string | null
   approvedInformation?: string | null
   availability?: string | null
@@ -167,11 +165,11 @@ export function ProductCatalogue({
                 key={product.id}
                 className="flex min-h-48 flex-col overflow-hidden rounded-[1.75rem] border border-[#2d3b28]/10 bg-white shadow-[0_14px_40px_rgba(41,53,36,.06)]"
               >
-                <div className="relative flex aspect-square items-center justify-center overflow-hidden border-b border-[#2d3b28]/8 bg-white">
+                <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden border-b border-[#2d3b28]/8 bg-white">
                   {product.image ? (
                     <Link
                       href={`/products/${product.slug}`}
-                      className="flex h-full w-full items-center justify-center p-1"
+                      className="flex h-full w-full items-center justify-center"
                       aria-label={`View ${product.name} product information`}
                     >
                       <Image
@@ -207,21 +205,6 @@ export function ProductCatalogue({
                       : 'Contact for current pricing'}
                   </p>
                   <div className="mt-auto flex flex-col gap-2 pt-5">
-                    {isSafeExternalHttpsUrl(product.officialProductUrl) ? (
-                      <a
-                        href={product.officialProductUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#26351f] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#344a2b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e87722]"
-                      >
-                        View Official Product Details
-                        <span className="ml-1.5" aria-hidden="true">↗</span>
-                      </a>
-                    ) : (
-                      <p className="text-center text-xs text-[#687063]">
-                        Official product page not provided yet.
-                      </p>
-                    )}
                     <Link
                       href={`/contact?type=product&product=${encodeURIComponent(product.name)}`}
                       className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#e87722] px-4 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(232,119,34,.2)] transition-colors hover:bg-[#d5681c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#26351f]"

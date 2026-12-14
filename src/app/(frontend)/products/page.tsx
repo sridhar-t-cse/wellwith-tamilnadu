@@ -28,7 +28,6 @@ export default async function ProductsPage() {
     benefits: product.benefits,
     price: product.price,
     priceVerified: product.priceVerified,
-    officialProductUrl: product.officialProductUrl,
     packSize: product.packSize,
     approvedInformation: product.approvedInformation,
     availability: product.availability,

@@ -2,7 +2,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getPublishedProduct, getPublishedProducts } from '@/lib/catalogue'
-import { isSafeExternalHttpsUrl } from '@/lib/external-url'
 
 export async function generateStaticParams() {
   const products = await getPublishedProducts()
@@ -63,23 +62,9 @@ export default async function ProductDetailPage({
             ? product.price
             : 'Contact for current pricing'}
         </p>
-        <div className="mt-8">
-          {isSafeExternalHttpsUrl(product.officialProductUrl) ? (
-            <a
-              href={product.officialProductUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#26351f] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#344a2b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e87722]"
-            >
-              View Official Product Details <span className="ml-1.5" aria-hidden="true">↗</span>
-            </a>
-          ) : (
-            <p className="text-sm text-[#687063]">Official product page not provided yet.</p>
-          )}
-        </div>
         <Link
           href={`/contact?type=product&product=${encodeURIComponent(product.name)}`}
-          className="mt-3 inline-flex min-h-11 items-center justify-center rounded-full bg-[#e87722] px-5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(232,119,34,.2)] transition-colors hover:bg-[#d5681c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#26351f]"
+          className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full bg-[#e87722] px-5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(232,119,34,.2)] transition-colors hover:bg-[#d5681c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#26351f]"
         >
           Enquire Product
         </Link>

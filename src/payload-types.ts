@@ -402,10 +402,6 @@ export interface Product {
    * Only enable this after verifying the price against current company-authorized information.
    */
   priceVerified?: boolean | null;
-  /**
-   * Enter this product’s actual Wellwith product page. Leave blank until its official URL is confirmed.
-   */
-  officialProductUrl?: string | null;
   featured?: boolean | null;
   /**
    * Enter ingredients only from the product packaging or approved documentation.
@@ -822,7 +818,6 @@ export interface ProductsSelect<T extends boolean = true> {
   benefits?: T;
   price?: T;
   priceVerified?: T;
-  officialProductUrl?: T;
   featured?: T;
   ingredients?: T;
   packSize?: T;
