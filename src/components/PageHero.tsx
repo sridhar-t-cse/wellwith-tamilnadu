@@ -7,17 +7,9 @@ const defaultImageCredits: Record<string, { label: string; href: string }> = {
     label: 'Photo by Meneerke bloem · CC BY-SA 3.0',
     href: 'https://commons.wikimedia.org/wiki/File:Hippophae_rhamnoides02.jpg',
   },
-  '/images/bg-sea-buckthorn.jpg': {
-    label: 'Photo by Flocci Nivis · CC BY 4.0',
-    href: 'https://commons.wikimedia.org/wiki/File:20250412_Hippophae_rhamnoides_02.jpg',
-  },
   '/images/bg-contact-sea-buckthorn.jpg': {
     label: 'Photo by MurielBendel · CC BY-SA 4.0',
     href: 'https://commons.wikimedia.org/wiki/File:Hippopha%C3%AB_rhamnoides_fruits1.jpg',
-  },
-  '/images/bg-b2b-business.jpg': {
-    label: 'Photo via Unsplash',
-    href: 'https://unsplash.com/license',
   },
   '/images/bg-student-collaboration.jpg': {
     label: 'Photo via Unsplash',

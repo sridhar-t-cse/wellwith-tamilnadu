@@ -36,9 +36,9 @@ export type BusinessConfig = {
 const defaultBackgrounds = {
   home: '/images/sea-buckthorn-hero.jpg',
   about: '/images/bg-about-sea-buckthorn.jpg',
-  products: '/images/bg-products-botanical.svg',
-  seaBuckthorn: '/images/bg-sea-buckthorn.jpg',
-  b2b: '/images/bg-b2b-business.jpg',
+  products: '/images/bg-products-botanical.jpg',
+  seaBuckthorn: '/images/sea-buckthorn-shrub.jpg',
+  b2b: '/images/bg-b2b-retail.jpg',
   studentOpportunity: '/images/bg-student-collaboration.jpg',
   contact: '/images/bg-contact-sea-buckthorn.jpg',
 } as const
@@ -57,6 +57,9 @@ const defaults: BusinessConfig = {
 
 const legacyIllustrationBackgrounds = new Set([
   '/images/bg-b2b-partnership.svg',
+  '/images/bg-b2b-business.jpg',
+  '/images/bg-products-botanical.svg',
+  '/images/bg-sea-buckthorn.jpg',
   '/images/bg-student-learning.svg',
   '/images/bg-contact-welcome.svg',
 ])
@@ -120,7 +123,7 @@ const getCmsBusinessConfig = unstable_cache(
       return defaults
     }
   },
-  ['site-settings-v2'],
+  ['site-settings-v3'],
   { tags: ['site-settings'] },
 )
 

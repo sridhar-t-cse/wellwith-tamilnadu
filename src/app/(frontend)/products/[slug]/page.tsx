@@ -25,12 +25,9 @@ export default async function ProductDetailPage({
       ? product.category.name
       : 'Wellwith product'
   const detailSections = [
-    { label: 'Ingredients / What it contains', value: product.ingredients },
     { label: 'How to Use', value: product.howToUse },
     { label: 'Benefits', value: product.benefits },
-    { label: 'Pack Size', value: product.packSize },
-    { label: 'Approved Information', value: product.approvedInformation },
-    { label: 'Availability', value: product.availability },
+    { label: 'Ingredients / What it contains', value: product.ingredients },
   ]
 
   return (
@@ -40,14 +37,15 @@ export default async function ProductDetailPage({
       </Link>
       <div className="mt-8 rounded-[2rem] border border-[#26351f]/10 bg-white p-7 shadow-[0_14px_40px_rgba(41,53,36,.06)] sm:p-10">
         {typeof product.image === 'object' && product.image?.url && (
-          <div className="relative mb-7 aspect-[4/3] overflow-hidden rounded-2xl bg-[#f6f6ef]">
+          <div className="relative mb-7 flex aspect-square max-h-[420px] w-full items-center justify-center overflow-hidden rounded-2xl border border-[#26351f]/8 bg-white">
             <Image
               src={product.image.url}
               alt={product.image.alt}
-              fill
+              width={product.image.width ?? 800}
+              height={product.image.height ?? 1000}
               priority
               sizes="(min-width: 768px) 672px, 100vw"
-              className="object-contain p-5"
+              className="h-full w-full object-contain object-center p-2"
             />
           </div>
         )}

@@ -167,21 +167,24 @@ export function ProductCatalogue({
                 key={product.id}
                 className="flex min-h-48 flex-col overflow-hidden rounded-[1.75rem] border border-[#2d3b28]/10 bg-white shadow-[0_14px_40px_rgba(41,53,36,.06)]"
               >
-                <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#f4f4ed]">
-                  {product.image && (
+                <div className="relative flex aspect-square items-center justify-center overflow-hidden border-b border-[#2d3b28]/8 bg-white">
+                  {product.image ? (
                     <Link
                       href={`/products/${product.slug}`}
-                      className="absolute inset-0"
+                      className="flex h-full w-full items-center justify-center p-1"
                       aria-label={`View ${product.name} product information`}
                     >
                       <Image
                         src={product.image.url}
                         alt={product.image.alt}
-                        fill
+                        width={product.image.width}
+                        height={product.image.height}
                         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-contain object-center p-2.5"
+                        className="h-full w-full object-contain object-center"
                       />
                     </Link>
+                  ) : (
+                    <span className="text-xs font-medium text-[#7b8376]">Product image pending</span>
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-6">

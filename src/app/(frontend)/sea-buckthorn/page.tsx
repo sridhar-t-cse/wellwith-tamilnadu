@@ -9,12 +9,8 @@ const sections = [
     number: '01',
     title: 'Nutritional Composition',
     evidence: 'Composition varies',
-    image: '/images/sb-card-nutrition.jpg',
-    alt: 'Orange sea buckthorn berries growing among narrow green leaves',
-    imageCredit: {
-      label: 'Photo by Flocci Nivis · CC BY 4.0',
-      href: 'https://commons.wikimedia.org/wiki/File:20250412_Hippophae_rhamnoides_01.jpg',
-    },
+    image: '/images/sea-buckthorn-berries-cluster.jpg',
+    alt: 'Fresh orange sea buckthorn berries growing along branches with narrow silvery-green leaves',
     copy: 'Sea buckthorn berries contain sugars, dietary fibre, organic acids such as malic and quinic acid, amino acids and minerals. Reported amounts vary with species or cultivar, growing conditions, ripeness, storage and processing; values from one sample should not be treated as a fixed composition for every berry or product.',
     sources: [
       {
@@ -27,13 +23,9 @@ const sections = [
     number: '02',
     title: 'Vitamins and Fat-Soluble Nutrients',
     evidence: 'Reported nutrients',
-    image: '/images/sb-card-vitamins.jpg',
-    alt: 'Sea buckthorn fruit clusters on a mature shrub',
-    imageCredit: {
-      label: 'Photo by Rosser1954 · CC BY-SA 4.0',
-      href: 'https://commons.wikimedia.org/wiki/File:Sea_Buckthorn_in_fruit,_Ardeer,_North_Ayrshire.jpg',
-    },
-    copy: 'Sea buckthorn fruit is reported to contain vitamin C, vitamin E, vitamin K and carotenoids, including provitamin-A carotenoids. Tocopherols are forms of vitamin E reported in sea buckthorn oils. The linked reviews do not substantiate the page’s previous tocotrienol claim, so it has been removed. Measured nutrient levels depend on the plant material and processing.',
+    image: '/images/sea-buckthorn-oil-pulp.jpg',
+    alt: 'Golden sea buckthorn oil and fresh orange berry pulp alongside leafy berry twigs',
+    copy: 'Sea buckthorn fruit is reported to contain water-soluble vitamin C as well as fat-soluble vitamin E (tocopherols), vitamin K and carotenoids, including provitamin-A carotenoids. Water-soluble nutrients concentrate in the berry juice and flesh, while fat-soluble vitamins and carotenoids are carried in the pulp and seed oils. Measured nutrient levels depend on plant material, cultivar and processing.',
     sources: [
       {
         label: 'Żuchowski · Phytochemistry Reviews (2023)',
@@ -147,7 +139,7 @@ const references = [
     id: '4',
     label:
       'GBIF Secretariat. GBIF Backbone Taxonomy: Hippophae rhamnoides L. (accepted species record, species key 3039285).',
-    href: 'https://api.gbif.org/v1/species/3039285',
+    href: 'https://www.gbif.org/species/3039285',
   },
   {
     id: '5',
@@ -166,7 +158,7 @@ export default async function SeaBuckthornPage() {
         title="A remarkable plant, explored with care."
         description="Explore the botany, nutrients, oils, traditional food uses and scientific research behind Hippophae rhamnoides—with clear sources and no unsupported health claims."
         imageSrc={business.pageBackgrounds.seaBuckthorn}
-        imageAlt="Sea buckthorn twig with narrow silvery-green leaves"
+        imageAlt="Wild sea buckthorn shrub with orange berry clusters and silvery-green leaves"
       />
 
       <section className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
@@ -201,16 +193,18 @@ export default async function SeaBuckthornPage() {
                     {section.evidence}
                   </span>
                 </div>
-                <figcaption className="px-5 py-2 text-[10px] leading-4 text-[#687063]">
-                  <a
-                    href={section.imageCredit.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline decoration-[#e87722]/40 underline-offset-2 hover:text-[#d5681c]"
-                  >
-                    {section.imageCredit.label}
-                  </a>
-                </figcaption>
+                  {'imageCredit' in section && section.imageCredit && (
+                    <figcaption className="px-5 py-2 text-[10px] leading-4 text-[#687063]">
+                      <a
+                        href={section.imageCredit.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-[#e87722]/40 underline-offset-2 hover:text-[#d5681c]"
+                      >
+                        {section.imageCredit.label}
+                      </a>
+                    </figcaption>
+                  )}
               </figure>
               <div className="flex flex-1 flex-col p-7">
                 <span className="text-xs font-bold text-[#e87722]">{section.number}</span>
