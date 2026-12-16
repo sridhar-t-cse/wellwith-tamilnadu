@@ -1,7 +1,7 @@
+
 'use client'
 
 import { useMemo, useRef, useState } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
 
 export type ProductCardData = {
@@ -43,12 +43,15 @@ export function ProductCatalogue({
 
   const categoryTabs = useMemo(() => {
     const counts = new Map<string, number>()
+
     for (const product of products) {
       counts.set(product.category, (counts.get(product.category) || 0) + 1)
     }
 
     const ordered = orderedCategories.filter((cat) => counts.has(cat))
-    const remaining = Array.from(counts.keys()).filter((cat) => !ordered.includes(cat))
+    const remaining = Array.from(counts.keys()).filter(
+      (cat) => !ordered.includes(cat),
+    )
     const allCategories = [...ordered, ...remaining]
 
     return [
@@ -68,6 +71,7 @@ export function ProductCatalogue({
         : products.filter((item) => item.category === activeCategory)
 
     const query = search.trim().toLowerCase()
+
     if (!query) return byCategory
 
     return byCategory.filter(
@@ -78,23 +82,37 @@ export function ProductCatalogue({
     )
   }, [products, activeCategory, search])
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PRODUCTS_PER_PAGE))
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filtered.length / PRODUCTS_PER_PAGE),
+  )
   const safePage = Math.min(page, totalPages)
   const startIndex = (safePage - 1) * PRODUCTS_PER_PAGE
-  const visible = filtered.slice(startIndex, startIndex + PRODUCTS_PER_PAGE)
+  const visible = filtered.slice(
+    startIndex,
+    startIndex + PRODUCTS_PER_PAGE,
+  )
 
   const changePage = (nextPage: number) => {
     const clamped = Math.max(1, Math.min(totalPages, nextPage))
     setPage(clamped)
-    gridTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    gridTopRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    })
   }
 
   return (
     <div ref={gridTopRef} className="scroll-mt-24">
       <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Product categories">
+        <div
+          className="flex flex-wrap gap-2"
+          role="tablist"
+          aria-label="Product categories"
+        >
           {categoryTabs.map((tab) => {
             const isActive = activeCategory === tab.name
+
             return (
               <button
                 key={tab.name}
@@ -114,7 +132,9 @@ export function ProductCatalogue({
                 <span>{tab.label}</span>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
-                    isActive ? 'bg-white/15 text-[#efaa5c]' : 'bg-[#eff0e7] text-[#44513e]'
+                    isActive
+                      ? 'bg-white/15 text-[#efaa5c]'
+                      : 'bg-[#eff0e7] text-[#44513e]'
                   }`}
                 >
                   {tab.count}
@@ -125,7 +145,10 @@ export function ProductCatalogue({
         </div>
 
         <div className="relative w-full lg:max-w-xs">
-          <label htmlFor="product-catalogue-search" className="sr-only">
+          <label
+            htmlFor="product-catalogue-search"
+            className="sr-only"
+          >
             Search products
           </label>
           <input
@@ -145,10 +168,12 @@ export function ProductCatalogue({
       {filtered.length > 0 && (
         <div className="mb-6 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[#687063]">
           <p>
-            Showing {startIndex + 1}–{Math.min(startIndex + PRODUCTS_PER_PAGE, filtered.length)} of{' '}
+            Showing {startIndex + 1}–
+            {Math.min(startIndex + PRODUCTS_PER_PAGE, filtered.length)} of{' '}
             {filtered.length} {filtered.length === 1 ? 'product' : 'products'}
             {activeCategory !== 'All' ? ` in ${activeCategory}` : ''}
           </p>
+
           {totalPages > 1 && (
             <p>
               Page {safePage} of {totalPages}
@@ -166,44 +191,54 @@ export function ProductCatalogue({
                 className="flex min-h-48 flex-col overflow-hidden rounded-[1.75rem] border border-[#2d3b28]/10 bg-white shadow-[0_14px_40px_rgba(41,53,36,.06)]"
               >
                 <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden border-b border-[#2d3b28]/8 bg-white">
-                  {product.image ? (
+                  {product.image?.url ? (
                     <Link
                       href={`/products/${product.slug}`}
                       className="flex h-full w-full items-center justify-center"
                       aria-label={`View ${product.name} product information`}
                     >
-                      <Image
+                      <img
                         src={product.image.url}
-                        alt={product.image.alt}
-                        width={product.image.width}
-                        height={product.image.height}
-                        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                        alt={product.image.alt || product.name}
+                        width={product.image.width || 1200}
+                        height={product.image.height || 900}
+                        loading="lazy"
                         className="h-full w-full object-contain object-center"
                       />
                     </Link>
                   ) : (
-                    <span className="text-xs font-medium text-[#7b8376]">Product image pending</span>
+                    <span className="text-xs font-medium text-[#7b8376]">
+                      Product image pending
+                    </span>
                   )}
                 </div>
+
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-[11px] font-semibold uppercase tracking-[.16em] text-[#d5681c]">
                     {product.category}
                   </p>
+
                   <h2 className="font-heading text-lg font-semibold leading-snug tracking-[-.02em] text-[#26351f]">
-                    <Link href={`/products/${product.slug}`} className="hover:text-[#d5681c]">
+                    <Link
+                      href={`/products/${product.slug}`}
+                      className="hover:text-[#d5681c]"
+                    >
                       {product.name}
                     </Link>
                   </h2>
+
                   {product.description?.trim() && (
                     <p className="mt-2.5 line-clamp-2 text-sm leading-6 text-[#687063]">
                       {product.description}
                     </p>
                   )}
+
                   <p className="mt-3 text-sm font-semibold text-[#44513e]">
                     {product.priceVerified && product.price?.trim()
                       ? product.price
                       : 'Contact for current pricing'}
                   </p>
+
                   <div className="mt-auto flex flex-col gap-2 pt-5">
                     <Link
                       href={`/contact?type=product&product=${encodeURIComponent(product.name)}`}
@@ -231,8 +266,12 @@ export function ProductCatalogue({
                 Previous
               </button>
 
-              {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => {
+              {Array.from(
+                { length: totalPages },
+                (_, index) => index + 1,
+              ).map((pageNumber) => {
                 const isCurrent = pageNumber === safePage
+
                 return (
                   <button
                     key={pageNumber}
@@ -264,8 +303,11 @@ export function ProductCatalogue({
       ) : (
         <div className="rounded-3xl border border-dashed border-[#26351f]/20 bg-white p-12 text-center">
           <h2 className="font-heading text-2xl font-semibold text-[#26351f]">
-            {products.length ? 'No matching products found.' : 'Official catalogue content is being prepared.'}
+            {products.length
+              ? 'No matching products found.'
+              : 'Official catalogue content is being prepared.'}
           </h2>
+
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#687063]">
             {products.length
               ? 'Try clearing your search term or switching to another category.'
